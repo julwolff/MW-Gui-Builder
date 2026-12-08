@@ -13,7 +13,8 @@ from mw_gui_builder.core.xyz2inp import (
     mw_file_writting,
     extract_lines_as_a_list,
     formate_lines,
-    convert_list_from_int_to_string
+    convert_list_from_int_to_string,
+    mw_writting
 )
 
 class GuiConverter:
@@ -104,7 +105,7 @@ class GuiConverter:
             atom_lines = extract_lines_as_a_list(input_path)
             formatted_atoms = formate_lines(atom_lines)
 
-            mw_file_writting(input_path, output_name, header, formatted_atoms)
+            mw_writting(input_path, output_name, formatted_atoms, header)
 
             self.progress.config(text="✅ Conversion completed")
             messagebox.showinfo("Success", f"File successfully converted to '{output_name}'")
