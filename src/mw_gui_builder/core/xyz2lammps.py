@@ -61,6 +61,14 @@ def read_xyz(path):
         raise ValueError("The first XYZ line must contain an integer atom count.") from exc
     if atom_count <= 0:
         raise ValueError("XYZ atom count must be greater than zero.")
+    properties = re.search(r'\\bProperties=([^\\s]+)', lines[1])
+    if properties:
+        descriptor = properties.group(1).strip('"')
+        if not descriptor.startswith("species:S:1:pos:R:3"):
+            raise ValueError(
+                "Unsupported Extended XYZ Properties layout; expected species:S:1:pos:R:3 first."
+            )
+
     atom_lines = lines[2:]
     if len(atom_lines) != atom_count:
         raise ValueError(
