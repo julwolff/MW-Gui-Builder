@@ -34,7 +34,7 @@ ATOMIC_MASSES = {
 
 
 def _parse_lattice(comment: str):
-    match = re.search(r'\\bLattice\\s*=\\s*"([^"]+)"', comment)
+    match = re.search(r'\bLattice\s*=\s*"([^"]+)"', comment)
     if not match:
         return None
     try:
@@ -144,7 +144,7 @@ def write_lammps_data(atoms, output_path, margin=2.0, box_mode="automatic", latt
     for atom_id, atom in enumerate(atoms, start=1):
         element, x, y, z = atom
         lines.append(f"{atom_id} {type_ids[element]} {x:.10f} {y:.10f} {z:.10f}")
-    output.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return output
 
 
