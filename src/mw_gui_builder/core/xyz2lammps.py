@@ -61,7 +61,7 @@ def read_xyz(path):
         raise ValueError("The first XYZ line must contain an integer atom count.") from exc
     if atom_count <= 0:
         raise ValueError("XYZ atom count must be greater than zero.")
-    properties = re.search(r'\\bProperties=([^\\s]+)', lines[1])
+    properties = re.search(r'\bProperties=([^\s]+)', lines[1])
     if properties:
         descriptor = properties.group(1).strip('"')
         if not descriptor.startswith("species:S:1:pos:R:3"):
