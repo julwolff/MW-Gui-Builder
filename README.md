@@ -9,26 +9,23 @@ MW-Gui-Builder is designed to simplify the preparation of electrochemical molecu
 MW-Gui-Builder provides four independent tools:
 
 * **Box Generator**
-
   * Builds molecular simulation boxes using `fftool` and Packmol.
   * Handles mixtures of molecules and ions.
   * Generates the molecular force-field and packing files required for the simulation.
 
-* **Structure Converter**
-
+* **Format for MW / Structure Converter**
   * Converts molecular structures into MetalWalls `.inpt` format.
   * Reorders atoms when required by MetalWalls.
   * Handles the conversion of molecular and electrode coordinates.
+  * Exports standard XYZ and supported orthogonal Extended XYZ structures to LAMMPS `.data` files (`atom_style atomic`).
 
 * **Electrode Generator**
-
   * Generates crystalline electrode coordinates.
   * Supports several crystal geometries.
   * Inserts electrodes into an existing simulation box.
   * Generates the corresponding MetalWalls `.els` file.
 
 * **Parameter Generator**
-
   * Generates the MetalWalls simulation input file.
   * Defines simulation parameters such as temperature, ensemble, electrodes, electrostatic settings, and simulation time.
 
@@ -42,14 +39,11 @@ A typical preparation workflow is:
 2. Place the molecular files in the `molecules/` directory.
 3. Use the **Box Generator** to build the electrolyte box.
 4. Use the **Electrode Generator** to generate and insert the electrode.
-5. Use **Format for MW** to prepare the structure for MetalWalls.
+5. Use **Format for MW** to prepare the structure for MetalWalls, or select LAMMPS export to generate a `.data` file.
 6. Use the **Parameter Generator** to generate the MetalWalls input file.
-
-The **Structure Converter** can also export an XYZ structure as a LAMMPS `.data` file. The initial LAMMPS implementation uses `atom_style atomic`; units and boundary conditions must be defined in the LAMMPS input script. Automatic box construction is available for standard XYZ files. The preserve-box option requires an axis-aligned orthogonal Extended XYZ `Lattice` attribute.
 7. Run the resulting simulation with MetalWalls.
 
-The **Structure Converter** can also export an XYZ structure as a LAMMPS `.data` file. The initial LAMMPS implementation uses `atom_style atomic`; units and boundary conditions must be defined in the LAMMPS input script. Automatic box construction is available for standard XYZ files. The preserve-box option requires an axis-aligned orthogonal Extended XYZ `Lattice` attribute.
-
+The LAMMPS export initially supports `atom_style atomic`. Units and boundary conditions must be defined in the LAMMPS input script. The converter can build an orthogonal box automatically from standard XYZ coordinates or preserve an axis-aligned orthogonal Extended XYZ `Lattice` attribute. Triclinic cells and non-standard atom-property layouts are not supported yet.
 
 The detailed workflow and generated files are described in [`workflow.md`](workflow.md).
 
