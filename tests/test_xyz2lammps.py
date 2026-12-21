@@ -103,3 +103,14 @@ def test_atomic_masses_include_material_elements():
     assert ATOMIC_MASSES["Li"] == pytest.approx(6.94)
     assert ATOMIC_MASSES["Mn"] == pytest.approx(54.938044)
     assert ATOMIC_MASSES["O"] == pytest.approx(15.999)
+
+
+def test_rejects_unsupported_extended_xyz_property_order(tmp_path):
+    source = tmp_path / "unsupported.xyz"
+    source.write_text(
+        '1\\nLattice="10 0 0 0 10 0 0 0 10" Properties=pos:R:3:species:S:1\\n'
+        "0 0 0 O\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Unsupported Extended XYZ Properties layout"):
+        read_xyz(source)
