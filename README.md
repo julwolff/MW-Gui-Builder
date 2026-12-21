@@ -44,6 +44,8 @@ A typical preparation workflow is:
 4. Use the **Electrode Generator** to generate and insert the electrode.
 5. Use **Format for MW** to prepare the structure for MetalWalls.
 6. Use the **Parameter Generator** to generate the MetalWalls input file.
+
+The **Structure Converter** can also export an XYZ structure as a LAMMPS `.data` file. The initial LAMMPS implementation uses `atom_style atomic`; units and boundary conditions must be defined in the LAMMPS input script. Automatic box construction is available for standard XYZ files. The preserve-box option requires an axis-aligned orthogonal Extended XYZ `Lattice` attribute.
 7. Run the resulting simulation with MetalWalls.
 
 The detailed workflow and generated files are described in [`workflow.md`](workflow.md).
@@ -78,6 +80,8 @@ H   -0.239987    0.927297    0.000000
 ```
 
 Molecular examples are provided in the [`molecules/`](molecules/) directory.
+
+For LAMMPS export, standard XYZ files are supported. Extended XYZ files may provide an orthogonal, axis-aligned simulation cell through the `Lattice` comment attribute. Triclinic cells and non-standard atom-property layouts are not supported by the initial converter.
 
 ### Molecular `.els` files
 
