@@ -14,7 +14,7 @@ MW-Gui-Builder provides four independent tools:
   * Handles mixtures of molecules and ions.
   * Generates the molecular force-field and packing files required for the simulation.
 
-* **Format for MW**
+* **Structure Converter**
 
   * Converts molecular structures into MetalWalls `.inpt` format.
   * Reorders atoms when required by MetalWalls.
@@ -47,6 +47,9 @@ A typical preparation workflow is:
 
 The **Structure Converter** can also export an XYZ structure as a LAMMPS `.data` file. The initial LAMMPS implementation uses `atom_style atomic`; units and boundary conditions must be defined in the LAMMPS input script. Automatic box construction is available for standard XYZ files. The preserve-box option requires an axis-aligned orthogonal Extended XYZ `Lattice` attribute.
 7. Run the resulting simulation with MetalWalls.
+
+The **Structure Converter** can also export an XYZ structure as a LAMMPS `.data` file. The initial LAMMPS implementation uses `atom_style atomic`; units and boundary conditions must be defined in the LAMMPS input script. Automatic box construction is available for standard XYZ files. The preserve-box option requires an axis-aligned orthogonal Extended XYZ `Lattice` attribute.
+
 
 The detailed workflow and generated files are described in [`workflow.md`](workflow.md).
 
